@@ -13,12 +13,6 @@
 # [3, 6, 7] -> Max = 7
 # Output: [3, 3, 5, 5, 6, 7]
 
-# Approach:
-# 1. Use a deque to store indexes of useful elements for each window.
-# 2. For each element, remove indexes that are out of the current window.
-# 3. Remove all smaller elements from the back of the deque, as they cannot be the maximum if the current element is larger.    
-# 4. Add the current index to the deque.
-# 5. If the window is formed (i >= k - 1), the front of the deque is the maximum for that window.
 
 from collections import deque
 
@@ -26,8 +20,7 @@ def max_sliding_window(arr, k):
     n = len(arr)
     if n == 0 or k == 0:
         return []
-    
-    dq = deque()  # stores indexes
+    dq = deque()  
     result = []
 
     for i in range(n): 
@@ -35,8 +28,7 @@ def max_sliding_window(arr, k):
         if dq and dq[0] <= i - k:
             dq.popleft()
 
-        # 2. Remove all smaller elements from the back
-        # They can never be max because current element is bigger and newer
+        # 2. Remove all smaller elements from the back. They can never be max because current element is bigger and newer
         while dq and arr[dq[-1]] <= arr[i]:
             dq.pop()
 
@@ -57,6 +49,5 @@ print("Window size k:", k)
 print("Output:", result)
 
 
-# Time Complexity: O(n) where n is the number of elements in the array
-# Space Complexity: O(k) where k is the size of the sliding window
-
+# Time Complexity: O(n) 
+# Space Complexity: O(k) 
