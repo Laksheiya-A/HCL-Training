@@ -13,33 +13,29 @@
 
 
 
-text = []   # current text shown in the editor
-undo_stack = []   # stores history of typed characters
-redo_stack = []   # stores history of undone characters
+text = []   
+undo_stack = []   
+redo_stack = [] 
 
-# Type a character
 def type_character(ch): 
-    text.append(ch)  # add character to current text
-    undo_stack.append(ch)  # add character to undo stack so that it can be undone later
-    redo_stack.clear()   # clear redo stack because after typing a new character, we cannot redo any previous undone operations
+    text.append(ch) 
+    undo_stack.append(ch)  
+    redo_stack.clear() 
+    
+def undo():
+    if undo_stack: 
+        ch = undo_stack.pop()  
+        text.pop()  
+        redo_stack.append(ch)  
 
-# Undo operation
-def undo():   
-    if undo_stack:  # check if there is any character to undo
-        ch = undo_stack.pop()   # if yes, pop the last character from undo stack
-        text.pop()  # pop the last character from current text
-        redo_stack.append(ch)   # push the undone character to redo stack so that we can redo it later
-
-# Redo operation
 def redo():
-    if redo_stack:  # check if there is any character to redo
-        ch = redo_stack.pop()   # if yes, pop the last character from redo stack
-        text.append(ch)   # add the character back to current text
-        undo_stack.append(ch)  # push the redone character back to undo stack so that we can undo it again later
+    if redo_stack:
+        ch = redo_stack.pop()  
+        text.append(ch)  
+        undo_stack.append(ch) 
 
-# Display current text
 def display():
-    print("Current Text:", "".join(text))   # display the current text in the editor
+    print("Current Text:", "".join(text))  
 
 type_character('C')
 type_character('A')
