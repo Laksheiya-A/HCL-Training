@@ -9,17 +9,6 @@
 # 1. slow – Moves one node at a time.
 # 2. fast – Moves two nodes at a time.
 
-# Steps:
-# 1. Create two pointers, slow and fast, both pointing to the head.
-# 2. Move slow one step forward.
-# 3. Move fast two steps forward.
-# 4. Continue until the fast pointer reaches the end of the circular linked list.
-# 5. Find the starting node of the second half using slow.next.
-# 6. Connect the last node of the first half back to the original head.
-# 7. Connect the last node of the second half back to the second half's head.
-# 8. Return both heads.
-
-
 class Node:
     def __init__(self, data):  # Initialize a node with data and next pointer
         self.data = data
