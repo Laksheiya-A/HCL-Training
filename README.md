@@ -1,6 +1,6 @@
 Next Topics:
 
-Networking Basics - IP, OSI
+Networking Basics - OSI Layers
 
 Python - Sets, Literals
 
