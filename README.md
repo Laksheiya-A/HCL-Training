@@ -1,5 +1,7 @@
-Ongoing Topics:
+Next Topics:
 
 Networking Basics - IP, OSI
 
-Python - versions, pycharm installations, features, path setting up
+Python - Sets, Literals
+
+DSA - Pattern Matching
